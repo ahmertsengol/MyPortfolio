@@ -1,6 +1,7 @@
 {
-  "name": "site-creator-vinext-starter",
+  "name": "ahmet-mert-portfolio",
   "version": "0.1.0",
+  "description": "Portfolio of software engineer Ahmet Mert Şengöl.",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
