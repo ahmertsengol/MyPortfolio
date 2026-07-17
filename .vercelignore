@@ -1,0 +1,10 @@
+.openai/
+.wrangler/
+dist/
+work/
+build/
+db/
+drizzle/
+examples/
+worker/
+vite.config.ts

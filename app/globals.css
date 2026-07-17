@@ -45,8 +45,32 @@ button { font: inherit; }
   gap: 42px;
 }
 
-.brand { display: inline-flex; align-items: center; gap: 14px; font-family: var(--serif); font-size: 1.25rem; width: max-content; }
-.brand-mark { width: 34px; height: 34px; border: 1px solid currentColor; display: grid; place-items: center; border-radius: 50%; font-family: var(--sans); font-size: .62rem; letter-spacing: .06em; }
+.identity {
+  position: relative;
+  width: max-content;
+  display: grid;
+  gap: 4px;
+  padding-left: 16px;
+}
+.identity::before {
+  content: "";
+  position: absolute;
+  inset: 1px auto 1px 0;
+  width: 1px;
+  background: var(--copper);
+}
+.identity-meta {
+  color: var(--muted);
+  font-size: .52rem;
+  font-weight: 650;
+  letter-spacing: .16em;
+  line-height: 1;
+}
+.identity-name {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.05;
+}
 .main-nav { display: flex; align-items: center; gap: clamp(24px, 3vw, 52px); }
 .main-nav a, .language-switch { font-size: .68rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
 .main-nav a { position: relative; padding: 12px 0; }
@@ -198,8 +222,9 @@ footer a { color: var(--bone); }
 
 @media (max-width: 700px) {
   .masthead { min-height: 76px; margin: 0 20px; gap: 14px; }
-  .brand { font-size: 1rem; gap: 9px; }
-  .brand-mark { width: 30px; height: 30px; }
+  .identity { gap: 3px; padding-left: 12px; }
+  .identity-name { font-size: .95rem; }
+  .identity-meta { font-size: .47rem; }
   .hero, .work-section, .research-section, .experience-section, .contact-section { padding-left: 20px; padding-right: 20px; }
   .hero { padding-top: 46px; }
   .hero h1 { font-size: clamp(3.35rem, 16vw, 5.3rem); line-height: .87; }

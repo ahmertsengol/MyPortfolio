@@ -231,9 +231,9 @@ export default function Home() {
   return (
     <main id="top" className="site-shell">
       <header className="masthead" aria-label="Primary navigation">
-        <a className="brand" href="#top" aria-label="Ahmet Mert Şengöl — home">
-          <span className="brand-mark" aria-hidden="true">A·M</span>
-          <span>Ahmet Mert Şengöl</span>
+        <a className="identity" href="#top" aria-label="Ahmet Mert Şengöl — home">
+          <span className="identity-meta">PORTFOLIO · 2026</span>
+          <span className="identity-name">Ahmet Mert Şengöl</span>
         </a>
         <nav className="main-nav" aria-label="Portfolio sections">
           <a href="#work">{t.nav[0]}</a>
