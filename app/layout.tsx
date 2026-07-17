@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import { headers } from "next/headers";
 import "./globals.css";
 
 const geist = Geist({
@@ -8,43 +7,47 @@ const geist = Geist({
   subsets: ["latin"],
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
-  const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  const origin = `${protocol}://${host}`;
-  const title = "Ahmet Mert Şengöl — Software Engineer";
-  const description =
-    "Software engineer building backend systems, AI evaluation platforms, production automation, and open-source developer tools.";
+const title = "Ahmet Mert Şengöl — Software Engineer";
+const description =
+  "Software engineer building backend systems, AI evaluation platforms, production automation, and open-source developer tools.";
 
-  return {
+export const metadata: Metadata = {
+  metadataBase: new URL("https://ahmertsengol.vercel.app"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  keywords: [
+    "Ahmet Mert Şengöl",
+    "software engineer",
+    "backend engineer",
+    "AI engineer",
+    "GenAI-Bench",
+    "Go",
+    "Python",
+    "TypeScript",
+  ],
+  authors: [{ name: "Ahmet Mert Şengöl" }],
+  openGraph: {
     title,
     description,
-    keywords: [
-      "Ahmet Mert Şengöl",
-      "software engineer",
-      "backend engineer",
-      "AI engineer",
-      "GenAI-Bench",
-      "Go",
-      "Python",
-      "TypeScript",
+    type: "website",
+    url: "/",
+    images: [
+      {
+        url: "/og.png",
+        width: 1734,
+        height: 907,
+        alt: "Ahmet Mert Şengöl — Backend systems, AI engineering, and production automation.",
+      },
     ],
-    authors: [{ name: "Ahmet Mert Şengöl" }],
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      images: [{ url: `${origin}/og.png`, width: 1734, height: 907, alt: "Ahmet Mert Şengöl — Backend systems, AI engineering, and production automation." }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [`${origin}/og.png`],
-    },
-  };
-}
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og.png"],
+  },
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
